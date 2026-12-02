@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fiche produit — Riz</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4a7a1a}a:hover{color:#1a1a1a}
+button,input,select{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #f5f5f5; font-family: 'Inter', system-ui, sans-serif; color: #1a1a1a; overflow: hidden">
+  <header style="background: #4a7a1a; color: #ffffff; padding: 14px 8px 14px 4px; display: flex; align-items: center; gap: 4px">
+    <a href="Main.dc.html" aria-label="Retour" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #ffffff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <h1 style="margin: 0; flex: 1; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Fiche produit</h1>
+    <button aria-label="Supprimer le produit" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"></path></svg></button>
+  </header>
+  <main style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+    <section style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 2px 8px rgba(74,122,26,0.10)">
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4b5563">Nom
+        <input value="Riz (1 kg)" style="height: 44px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0 12px; font-size: 16px; color: #1a1a1a">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4b5563">Rayon (modifiable)
+        <select style="height: 44px; border: 1px solid #70AD47; border-radius: 8px; padding: 0 10px; font-size: 16px; color: #1a1a1a; background: #ffffff">
+          <option>Fruits et légumes</option>
+          <option selected>Produits secs</option>
+          <option>Crèmerie</option>
+          <option>Bricolage</option>
+        </select>
+      </label>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4b5563">Unité
+          <select style="height: 44px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0 8px; font-size: 15px; color: #1a1a1a; background: #ffffff">
+            <option selected>pièce</option>
+            <option>kg</option>
+            <option>L</option>
+          </select>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4b5563">Pas
+          <input value="1" inputmode="decimal" style="height: 44px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0 10px; font-size: 16px; font-family: ui-monospace, monospace; color: #1a1a1a">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4b5563">Ordre
+          <input value="1" inputmode="numeric" placeholder="—" style="height: 44px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0 10px; font-size: 16px; font-family: ui-monospace, monospace; color: #1a1a1a">
+        </label>
+      </div>
+    </section>
+    <section style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 2px 8px rgba(74,122,26,0.10)">
+      <span style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #4a7a1a">Stock</span>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <button aria-label="Retirer du stock" style="width: 56px; height: 56px; border-radius: 12px; border: 1px solid #e5e7eb; background: #ffffff; font-size: 28px; color: #1a1a1a">−</button>
+        <span style="flex: 1; text-align: center; font-family: ui-monospace, monospace; font-size: 36px; font-weight: 700">0</span>
+        <button aria-label="Ajouter au stock" style="width: 56px; height: 56px; border-radius: 12px; border: 1px solid #99CB38; background: #f2f9e5; font-size: 28px; color: #4a7a1a">+</button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4b5563">Seuil
+          <input value="1" inputmode="decimal" style="height: 44px; border: 1px solid #2e7d32; border-radius: 8px; padding: 0 10px; font-size: 16px; font-family: ui-monospace, monospace; color: #1a1a1a">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4b5563">Cible
+          <input value="3" inputmode="decimal" style="height: 44px; border: 1px solid #2e7d32; border-radius: 8px; padding: 0 10px; font-size: 16px; font-family: ui-monospace, monospace; color: #1a1a1a">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4b5563">Ponctuel
+          <input value="0" inputmode="decimal" style="height: 44px; border: 1px solid #fb8c00; border-radius: 8px; padding: 0 10px; font-size: 16px; font-family: ui-monospace, monospace; color: #1a1a1a">
+        </label>
+      </div>
+      <p style="margin: 0; padding: 10px 12px; background: #e8f5e9; border-radius: 6px; font-size: 14px">Besoin : <strong>3</strong>. Le stock (0) est sous le seuil (1), on complète jusqu’à la cible (3).</p>
+    </section>
+  </main>
+  <footer style="padding: 12px 16px 16px; background: #ffffff; border-top: 1px solid #e5e7eb">
+    <a href="Main.dc.html" style="height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #99CB38; color: #1a1a1a; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">Enregistrer</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

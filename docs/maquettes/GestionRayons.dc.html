@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Gestion des rayons</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4a7a1a}a:hover{color:#1a1a1a}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #f5f5f5; font-family: 'Inter', system-ui, sans-serif; color: #1a1a1a; overflow: hidden">
+  <header style="background: #4a7a1a; color: #ffffff; padding: 14px 8px 14px 4px; display: flex; align-items: center; gap: 4px">
+    <a href="Main.dc.html" aria-label="Retour" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #ffffff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Gestion des rayons</h1>
+  </header>
+  <p style="margin: 0; padding: 10px 16px; background: #e3f2fd; font-size: 13px; color: #1a1a1a">Faites glisser ⠿ pour suivre l’ordre de passage en magasin. Un rayon ne peut être supprimé que s’il est vide.</p>
+  <main style="flex: 1; overflow-y: auto; background: #ffffff">
+    <sc-for list="{{rayons}}" as="r" hint-placeholder-count="6">
+      <div style="display: flex; align-items: center; gap: 6px; min-height: 60px; padding: 0 6px 0 4px; border-bottom: 1px solid #f0f0f0">
+        <span aria-hidden="true" style="width: 36px; height: 44px; display: flex; align-items: center; justify-content: center; color: #6b7280"><svg width="18" height="18" viewBox="0 0 24 24" fill="#6b7280" aria-hidden="true"><circle cx="9" cy="6" r="1.6"></circle><circle cx="15" cy="6" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="18" r="1.6"></circle><circle cx="15" cy="18" r="1.6"></circle></svg></span>
+        <span style="width: 24px; font-family: ui-monospace, monospace; font-size: 13px; color: #4b5563">{{r.ordre}}</span>
+        <span style="flex: 1; display: flex; flex-direction: column">
+          <span style="font-size: 16px; font-weight: 500">{{r.nom}}</span>
+          <span style="font-size: 12px; color: #6b7280">{{r.nb}}</span>
+        </span>
+        <button aria-label="{{r.ariaRenommer}}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a7a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path></svg></button>
+        <button aria-label="{{r.ariaSupprimer}}" disabled="{{r.nonVide}}" style="{{r.suppStyle}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg></button>
+      </div>
+    </sc-for>
+  </main>
+  <footer style="padding: 12px 16px 16px; background: #ffffff; border-top: 1px solid #e5e7eb; display: flex; gap: 10px; align-items: flex-end">
+    <label style="flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4b5563">Nouveau rayon
+      <input placeholder="ex. Surgelés" style="height: 48px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0 12px; font-size: 16px; color: #1a1a1a">
+    </label>
+    <button style="height: 48px; padding: 0 18px; border: 0; border-radius: 8px; background: #99CB38; color: #1a1a1a; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">Ajouter</button>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const DATA = [
+      { nom: 'Fruits et légumes', nb: 3 },
+      { nom: 'Boulangerie', nb: 0 },
+      { nom: 'Produits secs', nb: 6 },
+      { nom: 'Crèmerie', nb: 4 },
+      { nom: 'Hygiène', nb: 5 },
+      { nom: 'Bricolage', nb: 1 }
+    ];
+    const base = 'width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0;';
+    const rayons = DATA.map((r, i) => {
+      let nbTxt = r.nb + ' produits';
+      if (r.nb === 0) {
+        nbTxt = 'vide';
+      } else if (r.nb === 1) {
+        nbTxt = '1 produit';
+      }
+      let suppStyle = base + ' color: #c62828; cursor: pointer;';
+      if (r.nb > 0) {
+        suppStyle = base + ' color: #d1d5db;';
+      }
+      return {
+        ordre: String(i + 1),
+        nom: r.nom,
+        nb: nbTxt,
+        nonVide: r.nb > 0,
+        suppStyle: suppStyle,
+        ariaRenommer: 'Renommer ' + r.nom,
+        ariaSupprimer: 'Supprimer ' + r.nom
+      };
+    });
+    return { rayons: rayons };
+  }
+}
+</script>
+</body>
+</html>
