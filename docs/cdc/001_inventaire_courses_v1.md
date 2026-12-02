@@ -2,7 +2,7 @@
 
 **Date demande :** 2026-12-02
 **Date création :** 2026-12-02
-**Statut :** PLAN
+**Statut :** PARTIELLEMENT IMPLÉMENTÉ
 
 ---
 
@@ -312,12 +312,12 @@ L'état du caddie (`checked`, `qte_achetee`, `ponctuel_avant`) n'est pas export�
 
 ## Planning
 
-- [ ] Step 1 — Création du projet Android (Kotlin, Compose, Room), schéma v1, jeu de données d'exemple
-- [ ] Step 2 — Dashboard mode Inventaire (F1) + 3 modes d'affichage des rayons
-- [ ] Step 3 — Fiche produit (F3) + mise à jour rapide du stock
-- [ ] Step 4 — Dashboard mode Achat (F2) : validation, appui long, annulation, « Terminer »
-- [ ] Step 5 — Écran rayon (F6) + gestion des rayons (F4)
-- [ ] Step 6 — Menu ⋮ (F7) : export / import JSON (F5), à propos
+- [x] Step 1 — Création du projet Android (Kotlin, Compose, Room), schéma v1, jeu de données d'exemple
+- [x] Step 2 — Dashboard mode Inventaire (F1) + 3 modes d'affichage des rayons
+- [x] Step 3 — Fiche produit (F3) + mise à jour rapide du stock
+- [x] Step 4 — Dashboard mode Achat (F2) : validation, appui long, annulation, « Terminer »
+- [x] Step 5 — Écran rayon (F6) + gestion des rayons (F4)
+- [x] Step 6 — Menu ⋮ (F7) : export / import JSON (F5), à propos
 - [ ] Step 7 — Build APK, installation sur le téléphone, essai en magasin
 
 ---
@@ -363,7 +363,7 @@ Nouveau projet.
 
 - Maquettes V1 (7 écrans, charte T-Elec) : source dans `docs/maquettes/` (fait foi),
   vue en ligne https://claude.ai/artifact/JAmRysWDkzQmbd2i9NsNEm (privé, 2026-12-02) — Inventaire (défaut), Achat, Besoin ponctuel, Écran rayon,
-  Fiche produit, Menu ⋮, Gestion des rayons. **À valider par MP avant Step 1.**
+  Fiche produit, Menu ⋮, Gestion des rayons. Validées par MP le 2026-12-02 (CDC commité).
 - Pas de fichier `regles_projet_dev_android.md` dans `pilot/IA/` : à créer quand
   le code démarre. Point déjà tranché (MP 2026-12-02) : `val x = if (a) b else c`
   est **interdit** (illisible), comme le ternaire. On écrit un `if/else` explicite.

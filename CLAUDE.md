@@ -19,4 +19,4 @@ Pas encore de règles spécifiques Android dans `pilot/IA/` (ni template `settin
 - Kotlin : `if` utilisé comme expression (`val x = if (a) b else c`) **interdit**, même motif
   que le ternaire (règles §F) : `if/else` explicite. À remonter dans un futur
   `regles_projet_dev_android.md`.
-- Suivi de version : à définir au démarrage du code (cf. `pilot/IA/suivi/README.md` X4).
+- Suivi de version : `CHANGELOG.md` (projet > 20 fichiers, règles §E).

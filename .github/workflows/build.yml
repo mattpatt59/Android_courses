@@ -1,0 +1,54 @@
+# Compilation automatique : APK debug + tests unitaires à chaque push / pull request.
+# L'APK est téléchargeable dans l'onglet Actions → run → Artifacts.
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: SDK Android (plateforme 37.2, build-tools 37)
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
+
+      # Clé de debug commune avec le PC (secret optionnel) : sans elle, l'APK de la CI
+      # ne peut pas s'installer par-dessus une version compilée en local.
+      - name: Clé de debug
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            mkdir -p ~/.android
+            echo "$DEBUG_KEYSTORE_BASE64" | base64 -d > ~/.android/debug.keystore
+            echo "Clé de debug du PC utilisée."
+          else
+            echo "Secret DEBUG_KEYSTORE_BASE64 absent : clé de debug aléatoire."
+          fi
+
+      - name: Compilation et tests
+        run: ./gradlew assembleDebug testDebugUnitTest
+
+      - name: Rapport de tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-tests
+          path: app/build/reports/tests/
+
+      - name: APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: courses-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk

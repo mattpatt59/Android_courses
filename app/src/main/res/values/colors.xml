@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Charte T-Elec : mêmes valeurs que ui/theme/Couleurs.kt -->
+    <color name="vert_fonce">#4A7A1A</color>
+    <color name="vert">#99CB38</color>
+    <color name="fond">#F5F5F5</color>
+    <color name="blanc">#FFFFFF</color>
+</resources>

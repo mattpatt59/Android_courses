@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Thème de la fenêtre seulement (avant l'affichage de Compose).
+         Les couleurs de l'appli sont dans ui/theme/Couleurs.kt. -->
+    <style name="Theme.Courses" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/fond</item>
+        <item name="android:statusBarColor">@color/vert_fonce</item>
+    </style>
+</resources>

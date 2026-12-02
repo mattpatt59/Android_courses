@@ -1,0 +1,189 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "6f4d8ad8818b842c5bee092380c21f20",
+    "entities": [
+      {
+        "tableName": "rayon",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `nom` TEXT NOT NULL, `ordre` INTEGER NOT NULL, `affichage` INTEGER NOT NULL DEFAULT 1)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ordre",
+            "columnName": "ordre",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "affichage",
+            "columnName": "affichage",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "1"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_rayon_nom",
+            "unique": true,
+            "columnNames": [
+              "nom"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_rayon_nom` ON `${TABLE_NAME}` (`nom`)"
+          }
+        ]
+      },
+      {
+        "tableName": "produit",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `rayon_id` INTEGER NOT NULL, `nom` TEXT NOT NULL, `unite` TEXT NOT NULL DEFAULT '', `pas` REAL NOT NULL DEFAULT 1, `stock` REAL NOT NULL DEFAULT 0, `seuil` REAL NOT NULL DEFAULT 0, `cible` REAL NOT NULL DEFAULT 0, `ponctuel` REAL NOT NULL DEFAULT 0, `ordre` INTEGER, `checked` INTEGER NOT NULL DEFAULT 0, `qte_achetee` REAL NOT NULL DEFAULT 0, `ponctuel_avant` REAL NOT NULL DEFAULT 0, FOREIGN KEY(`rayon_id`) REFERENCES `rayon`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rayonId",
+            "columnName": "rayon_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "unite",
+            "columnName": "unite",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "pas",
+            "columnName": "pas",
+            "affinity": "REAL",
+            "notNull": true,
+            "defaultValue": "1"
+          },
+          {
+            "fieldPath": "stock",
+            "columnName": "stock",
+            "affinity": "REAL",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "seuil",
+            "columnName": "seuil",
+            "affinity": "REAL",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "cible",
+            "columnName": "cible",
+            "affinity": "REAL",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "ponctuel",
+            "columnName": "ponctuel",
+            "affinity": "REAL",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "ordre",
+            "columnName": "ordre",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "checked",
+            "columnName": "checked",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "qteAchetee",
+            "columnName": "qte_achetee",
+            "affinity": "REAL",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "ponctuelAvant",
+            "columnName": "ponctuel_avant",
+            "affinity": "REAL",
+            "notNull": true,
+            "defaultValue": "0"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "idx_produit_rayon",
+            "unique": false,
+            "columnNames": [
+              "rayon_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `idx_produit_rayon` ON `${TABLE_NAME}` (`rayon_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "rayon",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "rayon_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "views": [
+      {
+        "viewName": "v_produit_besoin",
+        "createSql": "CREATE VIEW `${VIEW_NAME}` AS SELECT p.*,\n               CASE WHEN p.stock < p.seuil THEN p.cible - p.stock ELSE 0 END AS besoin_auto,\n               CASE WHEN p.ponctuel > 0    THEN p.ponctuel\n                    WHEN p.stock < p.seuil THEN p.cible - p.stock\n                    ELSE 0 END                                          AS besoin\n        FROM produit p"
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6f4d8ad8818b842c5bee092380c21f20')"
+    ]
+  }
+}
