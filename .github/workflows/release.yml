@@ -1,0 +1,94 @@
+# Publication d'une version : compile, teste, signe l'APK et crée la Release GitHub.
+# - étiquette vX.Y.Z poussée : publication
+# - lancement manuel : essai, l'APK signé est dans Artifacts, rien n'est publié
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      # Empreinte (publique) du certificat : une autre clé casserait les mises à jour
+      EMPREINTE_CERTIFICAT: dfb59553efaa10bc8aea641f88e63d47899cab8da55acc4ca89308f462c22d6e
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Numéro de version
+        run: |
+          version=$(sed -n 's/^ *versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
+          if [ -z "$version" ]; then
+            echo "::error::versionName introuvable dans app/build.gradle.kts"
+            exit 1
+          fi
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::L'étiquette $GITHUB_REF_NAME ne correspond pas à versionName ($version)"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: SDK Android (plateforme 37.2, build-tools 37)
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
+
+      - name: Tests
+        run: ./gradlew testDebugUnitTest
+
+      # Les secrets ne sont visibles que de cette étape
+      - name: Clé de signature
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$RELEASE_KEYSTORE_BASE64" ] || [ -z "$RELEASE_KEYSTORE_PASSWORD" ]; then
+            echo "::error::Secrets RELEASE_KEYSTORE_BASE64 / RELEASE_KEYSTORE_PASSWORD absents"
+            exit 1
+          fi
+          umask 077
+          echo "$RELEASE_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/release.jks"
+            echo "storePassword=$RELEASE_KEYSTORE_PASSWORD"
+            echo "keyAlias=courses"
+            echo "keyPassword=$RELEASE_KEYSTORE_PASSWORD"
+          } > keystore.properties
+
+      - name: Compilation de l'APK signé
+        run: |
+          ./gradlew assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "courses-$VERSION.apk"
+
+      - name: Suppression de la clé
+        if: always()
+        run: rm -f keystore.properties "$RUNNER_TEMP/release.jks"
+
+      - name: Contrôle de la signature
+        run: |
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "courses-$VERSION.apk" > certificat.txt
+          grep "SHA-256" certificat.txt
+          grep -q "$EMPREINTE_CERTIFICAT" certificat.txt
+
+      - name: APK (essai)
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v4
+        with:
+          name: courses-release-apk
+          path: courses-*.apk
+
+      - name: Publication de la Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "courses-$VERSION.apk" --verify-tag --title "Courses $VERSION" --generate-notes

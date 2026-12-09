@@ -10,6 +10,8 @@ object Dimensions {
     val BoutonStock = 44.dp
     val HauteurBouton = 52.dp
 
+    val HauteurLogo = 96.dp
+
     val MargeEcran = 12.dp
     val MargeFeuille = 16.dp
     val Espace = 10.dp

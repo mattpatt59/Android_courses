@@ -16,4 +16,8 @@
 - Menu ⋮ : export / import JSON (sélecteur de fichiers Android), à propos.
 - Tests unitaires de la logique métier (besoin, achat, quantités, listes, validation, sauvegarde JSON).
 - Charte T-Elec dans le thème Compose (`ui/theme/`).
+- À propos : présentation T-Elec (logo, lien vers le site), bouton « Vérifier les mises à jour »
+  (Releases GitHub, permission INTERNET).
+- Clé de signature dédiée aux APK release.
+- Publication par GitHub Actions : une étiquette `vX.Y.Z` crée la Release avec l'APK signé.
 - Compilation automatique GitHub Actions : APK debug + tests unitaires à chaque push.

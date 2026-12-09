@@ -1,8 +1,17 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
+}
+
+// Clé de signature des versions publiées : keystore.properties, jamais commité (voir docs/readme.md)
+val fichierCle = rootProject.file("keystore.properties")
+val proprietesCle = Properties()
+if (fichierCle.exists()) {
+    fichierCle.inputStream().use { proprietesCle.load(it) }
 }
 
 android {
@@ -22,12 +31,22 @@ android {
         versionName = "0.1.0"
     }
 
+    signingConfigs {
+        if (fichierCle.exists()) {
+            create("release") {
+                storeFile = file(proprietesCle.getProperty("storeFile"))
+                storePassword = proprietesCle.getProperty("storePassword")
+                keyAlias = proprietesCle.getProperty("keyAlias")
+                keyPassword = proprietesCle.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
-            // APK installé à la main : signé avec la clé de debug tant
-            // qu'aucune clé de release n'est créée (voir docs/readme.md)
-            signingConfig = signingConfigs.getByName("debug")
+            // Sans keystore.properties, l'APK release n'est pas signé (donc pas installable)
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 

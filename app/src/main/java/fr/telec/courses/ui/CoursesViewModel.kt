@@ -6,7 +6,9 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import fr.telec.courses.AppConfig
+import fr.telec.courses.BuildConfig
 import fr.telec.courses.data.CoursesDao
+import fr.telec.courses.data.MiseAJour
 import fr.telec.courses.data.Produit
 import fr.telec.courses.data.ProduitBesoin
 import fr.telec.courses.data.Rayon
@@ -270,5 +272,25 @@ class CoursesViewModel(private val dao: CoursesDao) : ViewModel() {
 
     fun annulerImport() {
         _importEnAttente.value = null
+    }
+
+    // ------------------------------------------------------------------ À propos (F8)
+
+    private val _miseAJour = MutableStateFlow<MiseAJour.Etat>(MiseAJour.Etat.Inconnu)
+    val miseAJour: StateFlow<MiseAJour.Etat> = _miseAJour.asStateFlow()
+
+    fun signalerLienImpossible(adresse: String) {
+        informer("Impossible d'ouvrir $adresse")
+    }
+
+    /** Uniquement sur demande (bouton) : jamais d'accès réseau automatique. */
+    fun verifierMiseAJour() {
+        if (_miseAJour.value == MiseAJour.Etat.EnCours) {
+            return
+        }
+        _miseAJour.value = MiseAJour.Etat.EnCours
+        viewModelScope.launch {
+            _miseAJour.value = withContext(Dispatchers.IO) { MiseAJour.verifier(BuildConfig.VERSION_NAME) }
+        }
     }
 }

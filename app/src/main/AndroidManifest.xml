@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Aucune permission : l'appli fonctionne 100 % hors ligne (CDC 001, pas d'INTERNET). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Uniquement pour « Vérifier les mises à jour » (À propos) : tout le reste est hors ligne (CDC 001, F8). -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:name=".CoursesApplication"

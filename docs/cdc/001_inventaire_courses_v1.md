@@ -15,7 +15,8 @@ forme d'**inventaire** : on tient à jour ce qu'on a, et la liste de courses se
 Principes :
 - On raisonne en **rayons**, pas en magasins. Une ampoule est dans « Bricolage »,
   qu'on l'achète chez un magasin de bricolage ou en hypermarché.
-- Fonctionnement **100 % hors ligne** : en magasin, le réseau est souvent absent.
+- Fonctionnement **hors ligne** : en magasin, le réseau est souvent absent.
+  Seule exception : la vérification des mises à jour, à la demande (F8).
 - Pas de compte, pas de serveur, pas de Play Store (APK installé directement).
 
 Choix de plateforme : voir [ADR 001](../adr/001-choix-android-natif-room.md).
@@ -144,7 +145,7 @@ directement dans ce rayon. Un clic sur un produit ouvre sa fiche (F3).
 
 - Gestion des rayons : ajout, suppression, renommage, ordre (F4)
 - Export JSON / Import JSON (F5)
-- À propos (version de l'appli, version du schéma)
+- À propos (F8)
 
 ### F5 — Sauvegarde JSON
 
@@ -152,6 +153,16 @@ directement dans ce rayon. Un clic sur un produit ouvre sa fiche (F3).
   de fichiers Android, qui propose déjà Google Drive comme destination s'il est
   installé, sans rien développer de plus.
 - **Import** : **remplace** toutes les données après confirmation.
+
+### F8 — À propos et mises à jour (MP 2026-12-10)
+
+- Version de l'appli, version du schéma.
+- Auteur : « Application Android réalisée par Matthieu Patteyn — T-Elec », logo,
+  lien vers https://t-elec.fr (ouvert dans le navigateur).
+- **Vérifier les mises à jour** : bouton, jamais automatique. L'appli lit la dernière
+  Release GitHub et compare son étiquette (`v0.2.0`) à la version installée. Si elle est
+  plus récente, « Télécharger » ouvre la page de la Release dans le navigateur.
+  Nécessite un dépôt public ; sinon : « Aucune version publiée pour le moment ».
 
 ---
 
@@ -272,7 +283,7 @@ L'état du caddie (`checked`, `qte_achetee`, `ponctuel_avant`) n'est pas export�
 | Langage | Kotlin |
 | UI | Jetpack Compose (Material 3) |
 | Base | Room (SQLite) |
-| Réseau | Aucun (pas de permission INTERNET) |
+| Réseau | Permission INTERNET, uniquement pour vérifier les mises à jour (F8) |
 | Distribution | APK installé directement |
 | Langue | Français uniquement |
 
@@ -318,6 +329,7 @@ L'état du caddie (`checked`, `qte_achetee`, `ponctuel_avant`) n'est pas export�
 - [x] Step 4 — Dashboard mode Achat (F2) : validation, appui long, annulation, « Terminer »
 - [x] Step 5 — Écran rayon (F6) + gestion des rayons (F4)
 - [x] Step 6 — Menu ⋮ (F7) : export / import JSON (F5), à propos
+- [x] Step 6 bis — À propos T-Elec, vérification des mises à jour (F8), clé de signature
 - [ ] Step 7 — Build APK, installation sur le téléphone, essai en magasin
 
 ---
@@ -356,6 +368,9 @@ Nouveau projet.
 - [x] **Ordre des produits** : `ordre`, puis alphabétique si NULL (Q8)
 - [x] **Création de produit** : via l'écran rayon (appui long sur le rayon) ; rayon modifiable (Q9)
 - [x] **Menu ⋮** : rayons, export / import, à propos (Q10)
+- [x] **Mises à jour** : vérification à la demande dans l'appli, via les Releases GitHub (F8)
+- [x] **Signature** : clé dédiée aux versions publiées, distincte de la clé de debug
+- [x] **Publication** : compilée et signée par GitHub Actions, clé dans les secrets GitHub (MP 2026-12-10)
 
 ---
 

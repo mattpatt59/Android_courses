@@ -43,9 +43,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import fr.telec.courses.AppConfig
-import fr.telec.courses.BuildConfig
 import fr.telec.courses.logique.Listes
 import fr.telec.courses.ui.CoursesViewModel
+import fr.telec.courses.ui.apropos.AProposDialogue
 import fr.telec.courses.ui.theme.Couleurs
 import fr.telec.courses.ui.theme.Dimensions
 
@@ -100,20 +100,7 @@ fun DashboardEcran(
     }
 
     if (aProposOuvert) {
-        AlertDialog(
-            onDismissRequest = { aProposOuvert = false },
-            confirmButton = { TextButton(onClick = { aProposOuvert = false }) { Text("Fermer") } },
-            title = { Text("Courses") },
-            text = {
-                Text(
-                    "Inventaire et liste de courses par rayon.\n\n" +
-                        "Version de l'appli : ${BuildConfig.VERSION_NAME}\n" +
-                        "Version du schéma : ${AppConfig.VERSION_SCHEMA}\n\n" +
-                        "100 % hors ligne : les données restent sur ce téléphone. " +
-                        "Penser à exporter une sauvegarde de temps en temps.",
-                )
-            },
-        )
+        AProposDialogue(vm, onFermer = { aProposOuvert = false })
     }
 
     val contenu = importEnAttente

@@ -1,6 +1,6 @@
 # Android_courses
 
-_Dernière mise à jour : 2026-12-02_
+_Dernière mise à jour : 2026-12-10_
 
 ## Présentation
 
@@ -9,7 +9,8 @@ et liste de courses générée automatiquement, triée par rayon.
 
 ## Stack technique
 
-Kotlin, Jetpack Compose, Room (SQLite). Hors ligne, sans serveur. Voir `docs/adr/001-choix-android-natif-room.md`.
+Kotlin, Jetpack Compose, Room (SQLite). Hors ligne, sans serveur (Internet : uniquement pour vérifier
+les mises à jour, à la demande). Voir `docs/adr/001-choix-android-natif-room.md`.
 
 | Élément | Version |
 |---------|---------|
@@ -48,7 +49,7 @@ lance les tests unitaires. L'APK se télécharge dans l'onglet **Actions** → l
 (`courses-debug-apk`, un zip contenant `app-debug.apk`).
 
 Secret optionnel `DEBUG_KEYSTORE_BASE64` (clé de debug du PC encodée en base64) : l'APK de la CI
-est alors signé comme celui du PC et s'installe par-dessus sans perte de données.
+est alors signé comme l'APK debug du PC et s'installe par-dessus sans perte de données.
 
 ```bash
 base64 -w0 ~/.android/debug.keystore | gh secret set DEBUG_KEYSTORE_BASE64
@@ -67,17 +68,20 @@ base64 -w0 ~/.android/debug.keystore | gh secret set DEBUG_KEYSTORE_BASE64
 | `app/src/test/` | Tests unitaires de la logique |
 | `.github/workflows/` | Compilation automatique GitHub Actions |
 | `CHANGELOG.md` | Suivi de version |
-| `.claude/` | Règles importées |
+| `.claude/` | Règles importées de `pilot/IA/` (local, exclu de Git) |
 
 ## État d'avancement
 
 - CDC V1 validé : `docs/cdc/001_inventaire_courses_v1.md`
-- Code V1 (branche `feature/v1-app`) : Steps 1 à 6 faits, vérifiés sur émulateur ; 26 tests unitaires OK
+- Code V1 (branche `feature/v1-app`) : Steps 1 à 6 bis faits, vérifiés sur émulateur ; 31 tests unitaires OK
 - Reste : Step 7 — installation sur le téléphone, essai en magasin
 
 ## Déploiement
 
 APK installé directement sur le téléphone (pas de Play Store). Android 8.0 minimum.
+
+Sur le téléphone, toujours installer l'APK **release** (Release GitHub, ou `./gradlew assembleRelease`) : les APK
+debug (PC et CI) sont signés avec une autre clé et ne peuvent pas le remplacer.
 
 **Par câble USB (recommandé, permet les mises à jour en une commande)**
 
@@ -88,18 +92,43 @@ APK installé directement sur le téléphone (pas de Play Store). Android 8.0 mi
 4. PC :
    ```bash
    ~/Android/Sdk/platform-tools/adb devices        # le téléphone doit apparaître en « device »
-   ~/Android/Sdk/platform-tools/adb install -r app/build/outputs/apk/debug/app-debug.apk
+   ~/Android/Sdk/platform-tools/adb install -r app/build/outputs/apk/release/app-release.apk
    ```
    Si l'émulateur tourne aussi, cibler le téléphone avec `adb -d install -r …`.
 
-**Sans câble** : copier `app-debug.apk` sur le téléphone (transfert USB, Drive, mail…),
+**Sans câble** : copier `app-release.apk` sur le téléphone (transfert USB, Drive, mail…),
 l'ouvrir depuis le gestionnaire de fichiers, autoriser « Installer des applis inconnues »
 pour cette appli, puis Installer.
 
-**Mises à jour** : réinstaller par-dessus (`install -r`) conserve les données. L'APK est signé
-avec la clé de debug du PC (`~/.android/debug.keystore`) : un APK compilé sur une autre machine
-refusera de s'installer par-dessus. Il faudrait désinstaller, ce qui efface les données :
-exporter une sauvegarde JSON avant.
+**Mises à jour** : réinstaller par-dessus (`install -r`) conserve les données, si l'APK est signé
+avec la même clé. Passer d'un APK debug à un APK release oblige à désinstaller, ce qui efface les
+données : exporter une sauvegarde JSON avant.
+
+### Clé de signature
+
+- Original : `~/Android/cles/courses-release.jks` ; mot de passe : `keystore.properties`
+  (racine du projet, exclu de Git, copie dans `~/Android/cles/`).
+- Copie pour la publication : secrets GitHub `RELEASE_KEYSTORE_BASE64` et `RELEASE_KEYSTORE_PASSWORD`
+  (chiffrés, impossibles à relire).
+- **À sauvegarder hors du PC** (gestionnaire de mots de passe, disque externe) : les secrets GitHub
+  ne se récupèrent pas. Clé perdue = plus aucune mise à jour possible sans désinstaller.
+- Ne jamais la commiter : le dépôt est destiné à devenir public.
+
+### Publier une version (GitHub Actions)
+
+1. `app/build.gradle.kts` : augmenter `versionCode` (+1) **et** `versionName` (ex. `0.2.0`).
+2. `CHANGELOG.md` à jour, commit et push.
+3. Pousser l'étiquette `v` + `versionName` :
+   ```bash
+   git tag v0.2.0 && git push origin v0.2.0
+   ```
+
+`.github/workflows/release.yml` compile, teste, signe, puis crée la Release avec l'APK. Il refuse
+de publier si l'étiquette ne correspond pas à `versionName` ou si la signature n'est pas la bonne.
+Essai sans publier : onglet **Actions** → **Release** → **Run workflow**.
+
+L'appli détecte la version par Menu ⋮ → À propos → « Vérifier les mises à jour »
+(dépôt public uniquement).
 
 ## Règles de travail
 

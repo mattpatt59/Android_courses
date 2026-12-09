@@ -32,4 +32,12 @@ object AppConfig {
     const val FORMAT_SAUVEGARDE = "courses-backup"
     const val PREFIXE_FICHIER_SAUVEGARDE = "courses-sauvegarde-"
     const val TYPE_MIME_JSON = "application/json"
+
+    // --- Adresses externes ---
+    const val URL_SITE = "https://t-elec.fr"
+    const val URL_API_DERNIERE_VERSION = "https://api.github.com/repos/mattpatt59/Android_courses/releases/latest"
+    const val URL_TELECHARGEMENT = "https://github.com/mattpatt59/Android_courses/releases/latest"
+
+    // --- Vérification des mises à jour ---
+    const val DELAI_RESEAU_MS = 10_000
 }
