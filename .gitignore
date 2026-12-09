@@ -17,3 +17,6 @@ captures/
 *.jks
 *.keystore
 keystore.properties
+
+# Règles Claude : copies de pilot/IA/ (dépôt privé), à recopier depuis là au besoin
+.claude/
