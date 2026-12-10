@@ -61,7 +61,7 @@ base64 -w0 ~/.android/debug.keystore | gh secret set DEBUG_KEYSTORE_BASE64
 |---------|---------|
 | `docs/cdc/` | Cahiers des charges et spécifications |
 | `docs/maquettes/` | Maquettes des écrans, source officielle — ouvrir `index.html` (voir `readme.md`) |
-| `docs/captures/` | Captures d'écran du `README.md` (page d'accueil GitHub) |
+| `docs/images/` | Captures d'écran du `README.md` (page d'accueil GitHub) |
 | `docs/adr/` | Décisions d'architecture |
 | `docs/user/` | Documentation utilisateur (au fil des modules implémentés) |
 | `docs/reviews/` | Relectures de code |

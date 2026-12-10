@@ -5,7 +5,7 @@ triée par rayon.
 
 | Inventaire | Achat | Fiche produit | Rayons |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/captures/inventaire.png" width="200" alt="Inventaire : stock et besoin de chaque produit, par rayon"> | <img src="docs/captures/achat.png" width="200" alt="Achat : liste des produits à acheter, cochés une fois pris"> | <img src="docs/captures/fiche.png" width="200" alt="Fiche produit : rayon, unité, stock, seuil et cible"> | <img src="docs/captures/rayons.png" width="200" alt="Gestion des rayons : ordre de passage en magasin"> |
+| <img src="docs/images/inventaire.png" width="200" alt="Inventaire : stock et besoin de chaque produit, par rayon"> | <img src="docs/images/achat.png" width="200" alt="Achat : liste des produits à acheter, cochés une fois pris"> | <img src="docs/images/fiche.png" width="200" alt="Fiche produit : rayon, unité, stock, seuil et cible"> | <img src="docs/images/rayons.png" width="200" alt="Gestion des rayons : ordre de passage en magasin"> |
 
 ## Comment ça marche
 
