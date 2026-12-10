@@ -1,6 +1,11 @@
 # Changelog
 
-## [feature/v1-app] - en cours
+## [Non publié]
+
+### Ajouté
+- Page d'accueil GitHub (`README.md`) avec captures d'écran.
+
+## [0.1.0] - 2026-12-10
 
 ### Ajouté
 - Projet Android (Kotlin, Jetpack Compose, Room), schéma BDD v1, jeu de données d'exemple au premier lancement.

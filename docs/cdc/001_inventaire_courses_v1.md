@@ -371,6 +371,8 @@ Nouveau projet.
 - [x] **Mises à jour** : vérification à la demande dans l'appli, via les Releases GitHub (F8)
 - [x] **Signature** : clé dédiée aux versions publiées, distincte de la clé de debug
 - [x] **Publication** : compilée et signée par GitHub Actions, clé dans les secrets GitHub (MP 2026-12-10)
+- [x] **Sauvegarde automatique Android** (`allowBackup`) : laissée active, copie possible sur le compte
+      Google de l'utilisateur, pour récupérer les données en cas de perte du téléphone (MP 2026-12-10)
 
 ---
 

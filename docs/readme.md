@@ -61,6 +61,7 @@ base64 -w0 ~/.android/debug.keystore | gh secret set DEBUG_KEYSTORE_BASE64
 |---------|---------|
 | `docs/cdc/` | Cahiers des charges et spécifications |
 | `docs/maquettes/` | Maquettes des écrans, source officielle — ouvrir `index.html` (voir `readme.md`) |
+| `docs/captures/` | Captures d'écran du `README.md` (page d'accueil GitHub) |
 | `docs/adr/` | Décisions d'architecture |
 | `docs/user/` | Documentation utilisateur (au fil des modules implémentés) |
 | `docs/reviews/` | Relectures de code |
@@ -73,7 +74,7 @@ base64 -w0 ~/.android/debug.keystore | gh secret set DEBUG_KEYSTORE_BASE64
 ## État d'avancement
 
 - CDC V1 validé : `docs/cdc/001_inventaire_courses_v1.md`
-- Code V1 (branche `feature/v1-app`) : Steps 1 à 6 bis faits, vérifiés sur émulateur ; 31 tests unitaires OK
+- Code V1, version 0.1.0 publiée (branche `main`) : Steps 1 à 6 bis faits, vérifiés sur émulateur ; 31 tests unitaires OK
 - Reste : Step 7 — installation sur le téléphone, essai en magasin
 
 ## Déploiement
