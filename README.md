@@ -36,4 +36,14 @@ Changements : [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
-Application réalisée par Matthieu Patteyn — [T-Elec](https://t-elec.fr)
+## À propos
+
+Courses est mon premier projet Android, réalisé pour mon usage personnel.
+
+Mon vrai métier, c'est l'électronique : **[T-Elec](https://t-elec.fr)** est un bureau d'études
+indépendant, basé à Lille. Schéma, routage PCB, firmware, bancs de test : j'accompagne les produits
+électroniques **de la conception à la série**.
+
+Un projet électronique ? [Parlons-en](https://t-elec.fr).
+
+*Matthieu Patteyn*

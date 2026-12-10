@@ -157,7 +157,8 @@ directement dans ce rayon. Un clic sur un produit ouvre sa fiche (F3).
 ### F8 — À propos et mises à jour (MP 2026-12-10)
 
 - Version de l'appli, version du schéma.
-- Auteur : « Application Android réalisée par Matthieu Patteyn — T-Elec », logo,
+- Auteur : « Application Android réalisée par Matthieu Patteyn — T-Elec », « Bureau d'études
+  électronique, de la conception à la série », logo,
   lien vers https://t-elec.fr (ouvert dans le navigateur).
 - **Vérifier les mises à jour** : bouton, jamais automatique. L'appli lit la dernière
   Release GitHub et compare son étiquette (`v0.2.0`) à la version installée. Si elle est

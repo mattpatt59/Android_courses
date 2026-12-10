@@ -72,6 +72,11 @@ fun AProposDialogue(vm: CoursesViewModel, onFermer: () -> Unit) {
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center,
                     )
+                    Text(
+                        "Bureau d'études électronique, de la conception à la série",
+                        fontSize = Dimensions.TexteNormal,
+                        textAlign = TextAlign.Center,
+                    )
                     Image(
                         painterResource(R.drawable.logo_telec),
                         contentDescription = "Logo T-Elec",

@@ -3,7 +3,8 @@
 ## [Non publié]
 
 ### Ajouté
-- Page d'accueil GitHub (`README.md`) avec captures d'écran.
+- Page d'accueil GitHub (`README.md`) avec captures d'écran et présentation de T-Elec.
+- À propos : activité de T-Elec (bureau d'études électronique).
 
 ## [0.1.0] - 2026-12-10
 
