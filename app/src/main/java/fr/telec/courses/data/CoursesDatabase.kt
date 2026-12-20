@@ -33,11 +33,11 @@ abstract class CoursesDatabase : RoomDatabase() {
         }
     }
 
-    /** Au tout premier lancement (base vide) : insère le jeu de données d'exemple. */
+    /** Au tout premier lancement (base vide) : crée les rayons par défaut, sans produit. */
     private object RemplissageInitial : RoomDatabase.Callback() {
         override fun onCreate(db: SupportSQLiteDatabase) {
             super.onCreate(db)
-            DonneesExemple.inserer(db)
+            RayonsParDefaut.inserer(db)
         }
     }
 }

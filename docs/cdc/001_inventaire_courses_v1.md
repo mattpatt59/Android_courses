@@ -13,7 +13,7 @@ forme d'**inventaire** : on tient à jour ce qu'on a, et la liste de courses se
 **génère automatiquement**, triée par **rayon**.
 
 Principes :
-- On raisonne en **rayons**, pas en magasins. Une ampoule est dans « Bricolage »,
+- On raisonne en **rayons**, pas en magasins. Une ampoule est dans « Maison et papeterie »,
   qu'on l'achète chez un magasin de bricolage ou en hypermarché.
 - Fonctionnement **hors ligne** : en magasin, le réseau est souvent absent.
   Seule exception : la vérification des mises à jour, à la demande (F8).
@@ -269,6 +269,7 @@ ORDER BY r.ordre,
 {
   "format": "courses-backup",
   "version_schema": 1,
+  "version_appli": "0.1.1",
   "date_export": "2026-12-02T19:00:00",
   "rayons":   [ { "id": 1, "nom": "Fruits et légumes", "ordre": 1, "affichage": 1 } ],
   "produits": [ { "id": 1, "rayon_id": 1, "nom": "Carottes", "unite": "kg",
@@ -276,6 +277,15 @@ ORDER BY r.ordre,
 }
 ```
 L'état du caddie (`checked`, `qte_achetee`, `ponctuel_avant`) n'est pas exporté.
+`version_appli` (MP 2026-12-20) indique quelle version de l'appli a fait l'export ; l'import
+ne le lit pas (seul `version_schema` compte), et un fichier sans ce champ reste valide.
+
+### Rayons par défaut (MP 2026-12-20)
+
+Au premier lancement, la base contient ces rayons, dans cet ordre, **sans aucun produit** :
+Fruits et légumes, Boulangerie, Épicerie salée, Apéritif, Épicerie sucrée / petit-déj, Boissons,
+Boucherie / charcuterie / traiteur, Crèmerie et œufs, Surgelés, Hygiène et entretien,
+Maison et papeterie.
 
 ### Stack
 
@@ -324,7 +334,7 @@ L'état du caddie (`checked`, `qte_achetee`, `ponctuel_avant`) n'est pas export�
 
 ## Planning
 
-- [x] Step 1 — Création du projet Android (Kotlin, Compose, Room), schéma v1, jeu de données d'exemple
+- [x] Step 1 — Création du projet Android (Kotlin, Compose, Room), schéma v1, rayons par défaut (sans produit depuis le 2026-12-20)
 - [x] Step 2 — Dashboard mode Inventaire (F1) + 3 modes d'affichage des rayons
 - [x] Step 3 — Fiche produit (F3) + mise à jour rapide du stock
 - [x] Step 4 — Dashboard mode Achat (F2) : validation, appui long, annulation, « Terminer »

@@ -24,10 +24,16 @@ object Sauvegarde {
 
     private const val INDENTATION = 2
 
-    fun exporter(rayons: List<Rayon>, produits: List<Produit>, maintenant: LocalDateTime): String {
+    fun exporter(
+        rayons: List<Rayon>,
+        produits: List<Produit>,
+        versionAppli: String,
+        maintenant: LocalDateTime,
+    ): String {
         val racine = JSONObject()
         racine.put("format", AppConfig.FORMAT_SAUVEGARDE)
         racine.put("version_schema", AppConfig.VERSION_SCHEMA)
+        racine.put("version_appli", versionAppli)
         racine.put("date_export", maintenant.withNano(0).format(DateTimeFormatter.ISO_LOCAL_DATE_TIME))
 
         val tableauRayons = JSONArray()

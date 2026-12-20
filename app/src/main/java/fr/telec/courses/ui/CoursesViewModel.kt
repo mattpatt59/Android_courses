@@ -222,7 +222,12 @@ class CoursesViewModel(private val dao: CoursesDao) : ViewModel() {
     fun exporter(resolver: ContentResolver, destination: Uri) {
         viewModelScope.launch {
             try {
-                val json = Sauvegarde.exporter(dao.tousRayons(), dao.tousProduits(), LocalDateTime.now())
+                val json = Sauvegarde.exporter(
+                    dao.tousRayons(),
+                    dao.tousProduits(),
+                    BuildConfig.VERSION_NAME,
+                    LocalDateTime.now(),
+                )
                 withContext(Dispatchers.IO) {
                     val flux = resolver.openOutputStream(destination, "wt")
                     if (flux == null) {

@@ -3,6 +3,7 @@ package fr.telec.courses.data
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDateTime
 
@@ -10,7 +11,7 @@ class SauvegardeTest {
 
     private val rayons = listOf(
         Rayon(id = 1, nom = "Fruits et légumes", ordre = 1, affichage = 2),
-        Rayon(id = 4, nom = "Bricolage", ordre = 2, affichage = 0),
+        Rayon(id = 4, nom = "Maison et papeterie", ordre = 2, affichage = 0),
     )
     private val produits = listOf(
         Produit(id = 1, rayonId = 1, nom = "Carottes", unite = "kg", pas = 0.5, seuil = 1.0, cible = 1.0),
@@ -21,7 +22,8 @@ class SauvegardeTest {
 
     @Test
     fun aller_retour() {
-        val json = Sauvegarde.exporter(rayons, produits, LocalDateTime.of(2026, 12, 2, 19, 0, 0))
+        val json = Sauvegarde.exporter(rayons, produits, "0.1.1", LocalDateTime.of(2026, 12, 2, 19, 0, 0))
+        assertTrue(json.contains("\"version_appli\": \"0.1.1\""))
         val contenu = Sauvegarde.lire(json)
         assertEquals(rayons, contenu.rayons)
         assertEquals(produits[0], contenu.produits[0])

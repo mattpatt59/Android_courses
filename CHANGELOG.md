@@ -5,6 +5,11 @@
 ### Ajouté
 - Page d'accueil GitHub (`README.md`) avec captures d'écran et présentation de T-Elec.
 - À propos : activité de T-Elec (bureau d'études électronique).
+- Export JSON : champ `version_appli` (version de l'appli qui a fait l'export).
+
+### Modifié
+- Premier lancement : nouveaux rayons par défaut (épicerie salée / sucrée, apéritif, boissons,
+  boucherie / traiteur, crèmerie et œufs, hygiène et entretien, maison et papeterie…), sans produit d'exemple.
 
 ## [0.1.0] - 2026-12-10
 
