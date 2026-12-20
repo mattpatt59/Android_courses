@@ -22,13 +22,13 @@ jobs:
 
       - name: Numéro de version
         run: |
-          version=$(sed -n 's/^ *versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
+          version=$(sed -n 's/^val versionAppli = "\(.*\)"/\1/p' app/build.gradle.kts)
           if [ -z "$version" ]; then
-            echo "::error::versionName introuvable dans app/build.gradle.kts"
+            echo "::error::versionAppli introuvable dans app/build.gradle.kts"
             exit 1
           fi
           if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
-            echo "::error::L'étiquette $GITHUB_REF_NAME ne correspond pas à versionName ($version)"
+            echo "::error::L'étiquette $GITHUB_REF_NAME ne correspond pas à versionAppli ($version)"
             exit 1
           fi
           echo "VERSION=$version" >> "$GITHUB_ENV"
@@ -68,7 +68,7 @@ jobs:
       - name: Compilation de l'APK signé
         run: |
           ./gradlew assembleRelease
-          cp app/build/outputs/apk/release/app-release.apk "courses-$VERSION.apk"
+          cp app/build/outputs/apk/release/app-courses_*-release.apk "courses-$VERSION.apk"
 
       - name: Suppression de la clé
         if: always()

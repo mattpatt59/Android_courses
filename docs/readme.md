@@ -32,21 +32,21 @@ JDK et SDK installés dans le dossier utilisateur (`~/Android/jdk/`, `~/Android/
 unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy
 export JAVA_HOME=~/Android/jdk/jdk-17.0.21.1+2 ANDROID_HOME=~/Android/Sdk
 ./gradlew assembleDebug testDebugUnitTest
-# APK : app/build/outputs/apk/debug/app-debug.apk
+# APK : app/build/outputs/apk/debug/app-courses_V<version>_<commit>-debug.apk
 ```
 
 Émulateur (AVD `courses_test`, Pixel 7, image `android-36;google_apis;x86_64`) :
 
 ```bash
 ~/Android/Sdk/emulator/emulator -avd courses_test -no-window -no-audio -gpu swiftshader_indirect &
-~/Android/Sdk/platform-tools/adb install -r app/build/outputs/apk/debug/app-debug.apk
+~/Android/Sdk/platform-tools/adb install -r app/build/outputs/apk/debug/app-courses_*-debug.apk
 ```
 
 ### Compilation automatique (GitHub Actions)
 
 `.github/workflows/build.yml` : à chaque push / pull request, GitHub compile l'APK debug et
 lance les tests unitaires. L'APK se télécharge dans l'onglet **Actions** → le run → **Artifacts**
-(`courses-debug-apk`, un zip contenant `app-debug.apk`).
+(`courses-debug-apk`, un zip contenant `app-courses_V<version>_<commit>-debug.apk`).
 
 Secret optionnel `DEBUG_KEYSTORE_BASE64` (clé de debug du PC encodée en base64) : l'APK de la CI
 est alors signé comme l'APK debug du PC et s'installe par-dessus sans perte de données.
@@ -93,11 +93,11 @@ debug (PC et CI) sont signés avec une autre clé et ne peuvent pas le remplacer
 4. PC :
    ```bash
    ~/Android/Sdk/platform-tools/adb devices        # le téléphone doit apparaître en « device »
-   ~/Android/Sdk/platform-tools/adb install -r app/build/outputs/apk/release/app-release.apk
+   ~/Android/Sdk/platform-tools/adb install -r app/build/outputs/apk/release/app-courses_*-release.apk
    ```
    Si l'émulateur tourne aussi, cibler le téléphone avec `adb -d install -r …`.
 
-**Sans câble** : copier `app-release.apk` sur le téléphone (transfert USB, Drive, mail…),
+**Sans câble** : copier `app-courses_V<version>_<commit>-release.apk` sur le téléphone (transfert USB, Drive, mail…),
 l'ouvrir depuis le gestionnaire de fichiers, autoriser « Installer des applis inconnues »
 pour cette appli, puis Installer.
 
@@ -117,15 +117,15 @@ données : exporter une sauvegarde JSON avant.
 
 ### Publier une version (GitHub Actions)
 
-1. `app/build.gradle.kts` : augmenter `versionCode` (+1) **et** `versionName` (ex. `0.2.0`).
+1. `app/build.gradle.kts` : augmenter `versionCode` (+1) **et** `versionAppli` (ex. `0.2.0`, en tête du fichier).
 2. `CHANGELOG.md` à jour, commit et push.
-3. Pousser l'étiquette `v` + `versionName` :
+3. Pousser l'étiquette `v` + `versionAppli` :
    ```bash
    git tag v0.2.0 && git push origin v0.2.0
    ```
 
 `.github/workflows/release.yml` compile, teste, signe, puis crée la Release avec l'APK. Il refuse
-de publier si l'étiquette ne correspond pas à `versionName` ou si la signature n'est pas la bonne.
+de publier si l'étiquette ne correspond pas à `versionAppli` ou si la signature n'est pas la bonne.
 Essai sans publier : onglet **Actions** → **Release** → **Run workflow**.
 
 L'appli détecte la version par Menu ⋮ → À propos → « Vérifier les mises à jour »

@@ -14,6 +14,19 @@ if (fichierCle.exists()) {
     fichierCle.inputStream().use { proprietesCle.load(it) }
 }
 
+// Commit compilé (court), affiché dans À propos et écrit dans l'export JSON.
+// Hors dépôt git (archive des sources) : « inconnu ».
+val sortieGit = providers.exec {
+    commandLine("git", "rev-parse", "--short", "HEAD")
+    isIgnoreExitValue = true
+}.standardOutput.asText.map { it.trim() }
+val commitCompile = sortieGit.orElse("").get().ifEmpty { "inconnu" }
+
+val versionAppli = "0.1.0"
+
+// Nom des APK : app-courses_V<version>_<commit>-debug.apk (ou -release)
+base.archivesName = "app-courses_V${versionAppli}_$commitCompile"
+
 android {
     namespace = "fr.telec.courses"
     // Les bibliothèques AndroidX actuelles exigent l'API 37.1 au minimum
@@ -28,7 +41,8 @@ android {
         minSdk = 26          // Android 8.0
         targetSdk = 36
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = versionAppli
+        buildConfigField("String", "COMMIT", "\"$commitCompile\"")
     }
 
     signingConfigs {

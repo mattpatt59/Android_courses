@@ -55,7 +55,7 @@ fun AProposDialogue(vm: CoursesViewModel, onFermer: () -> Unit) {
             ) {
                 Text(
                     "Inventaire et liste de courses par rayon.\n\n" +
-                        "Version de l'appli : ${BuildConfig.VERSION_NAME}\n" +
+                        "Version de l'appli : ${BuildConfig.VERSION_NAME} (commit ${BuildConfig.COMMIT})\n" +
                         "Version du schéma : ${AppConfig.VERSION_SCHEMA}",
                 )
                 BlocMiseAJour(etat, onVerifier = { vm.verifierMiseAJour() }, onOuvrir = ouvrir)

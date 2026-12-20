@@ -226,6 +226,7 @@ class CoursesViewModel(private val dao: CoursesDao) : ViewModel() {
                     dao.tousRayons(),
                     dao.tousProduits(),
                     BuildConfig.VERSION_NAME,
+                    BuildConfig.COMMIT,
                     LocalDateTime.now(),
                 )
                 withContext(Dispatchers.IO) {

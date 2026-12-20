@@ -156,7 +156,7 @@ directement dans ce rayon. Un clic sur un produit ouvre sa fiche (F3).
 
 ### F8 — À propos et mises à jour (MP 2026-12-10)
 
-- Version de l'appli, version du schéma.
+- Version de l'appli avec son commit git court (MP 2026-12-20), version du schéma.
 - Auteur : « Application Android réalisée par Matthieu Patteyn — T-Elec », « Bureau d'études
   électronique, de la conception à la série », logo,
   lien vers https://t-elec.fr (ouvert dans le navigateur).
@@ -270,6 +270,7 @@ ORDER BY r.ordre,
   "format": "courses-backup",
   "version_schema": 1,
   "version_appli": "0.1.1",
+  "commit_appli": "7a964be",
   "date_export": "2026-12-02T19:00:00",
   "rayons":   [ { "id": 1, "nom": "Fruits et légumes", "ordre": 1, "affichage": 1 } ],
   "produits": [ { "id": 1, "rayon_id": 1, "nom": "Carottes", "unite": "kg",
@@ -279,6 +280,8 @@ ORDER BY r.ordre,
 L'état du caddie (`checked`, `qte_achetee`, `ponctuel_avant`) n'est pas exporté.
 `version_appli` (MP 2026-12-20) indique quelle version de l'appli a fait l'export ; l'import
 ne le lit pas (seul `version_schema` compte), et un fichier sans ce champ reste valide.
+Idem pour `commit_appli` (MP 2026-12-20) : commit git court de la compilation, « inconnu »
+si l'appli a été compilée hors dépôt git.
 
 ### Rayons par défaut (MP 2026-12-20)
 

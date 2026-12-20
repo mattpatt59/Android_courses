@@ -22,8 +22,9 @@ class SauvegardeTest {
 
     @Test
     fun aller_retour() {
-        val json = Sauvegarde.exporter(rayons, produits, "0.1.1", LocalDateTime.of(2026, 12, 2, 19, 0, 0))
+        val json = Sauvegarde.exporter(rayons, produits, "0.1.1", "7a964be", LocalDateTime.of(2026, 12, 2, 19, 0, 0))
         assertTrue(json.contains("\"version_appli\": \"0.1.1\""))
+        assertTrue(json.contains("\"commit_appli\": \"7a964be\""))
         val contenu = Sauvegarde.lire(json)
         assertEquals(rayons, contenu.rayons)
         assertEquals(produits[0], contenu.produits[0])

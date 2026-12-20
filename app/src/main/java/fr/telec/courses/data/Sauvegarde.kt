@@ -28,12 +28,14 @@ object Sauvegarde {
         rayons: List<Rayon>,
         produits: List<Produit>,
         versionAppli: String,
+        commitAppli: String,
         maintenant: LocalDateTime,
     ): String {
         val racine = JSONObject()
         racine.put("format", AppConfig.FORMAT_SAUVEGARDE)
         racine.put("version_schema", AppConfig.VERSION_SCHEMA)
         racine.put("version_appli", versionAppli)
+        racine.put("commit_appli", commitAppli)
         racine.put("date_export", maintenant.withNano(0).format(DateTimeFormatter.ISO_LOCAL_DATE_TIME))
 
         val tableauRayons = JSONArray()
